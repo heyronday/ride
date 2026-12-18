@@ -10,7 +10,7 @@ let val=fragment
 try{val||=localStorage.getItem(id)}catch{}
 if(!val||!/^[\w-]{43}$/.test(val)){msg.textContent='Scan your private Ride QR code to unlock this browser.';return}
 try{
- const response=await fetch('ride-97c301b45dac.bin')
+ const response=await fetch('ride-6f6ff867e9ce.bin')
  if(!response.ok)throw Error()
  const bytes=new Uint8Array(await response.arrayBuffer())
  const raw=Uint8Array.from(atob(val.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0))
