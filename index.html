@@ -1,0 +1,23 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ride</title><link rel="icon" href="ride-icon.svg"><link rel="apple-touch-icon" href="ride-180.png"><link rel="manifest" href="ride.webmanifest">
+<style>body{background:#f6f8ff;color:#172446;font:16px/1.5 system-ui;display:grid;min-height:93dvh;place-items:center;text-align:center}main{max-width:310px;padding:20px}h1{margin:6px 0;font-size:38px;letter-spacing:-2px}p{color:#52617d;margin:6px 0}img{border-radius:23px}</style></head>
+<body><main><img width="94" height="94" src="ride-192.png" alt=""><h1>Ride</h1><p role="status">Opening your map…</p></main>
+<script>
+(async()=>{
+const msg=document.querySelector('p'),id='ride-unlock-v1'
+const fragment=location.hash.slice(1)
+if(fragment)history.replaceState(null,'',location.pathname)
+let val=fragment
+try{val||=localStorage.getItem(id)}catch{}
+if(!val||!/^[\w-]{43}$/.test(val)){msg.textContent='Scan your private Ride QR code to unlock this browser.';return}
+try{
+ const response=await fetch('ride-dadb50e4568f.bin')
+ if(!response.ok)throw Error()
+ const bytes=new Uint8Array(await response.arrayBuffer())
+ const raw=Uint8Array.from(atob(val.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0))
+ const k=await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt'])
+ const plain=await crypto.subtle.decrypt({name:'AES-GCM',iv:bytes.slice(0,12)},k,bytes.slice(12))
+ try{localStorage.setItem(id,val)}catch{}
+ document.open();document.write(new TextDecoder().decode(plain));document.close()
+}catch{msg.textContent='Unable to open Ride. Check your connection and scan your private QR code again.'}
+})()
+</script></body></html>

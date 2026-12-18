@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="512" height="512" role="img" aria-label="Ride">
+<defs>
+<linearGradient id="bg" x1=".15" y1="1" x2=".85" y2="0"><stop stop-color="#09142b"/><stop offset=".52" stop-color="#212554"/><stop offset="1" stop-color="#50418f"/></linearGradient>
+<linearGradient id="paint" x1=".12" y1="1" x2=".8" y2="0"><stop stop-color="#21b4f7"/><stop offset=".56" stop-color="#62e6fc"/><stop offset="1" stop-color="#bcfff5"/></linearGradient>
+<linearGradient id="edge" x1="0" y1="1" x2=".6" y2="0"><stop stop-color="#458ef9"/><stop offset=".62" stop-color="#74edff"/><stop offset="1" stop-color="#b0fff9"/></linearGradient>
+<pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".86" fill="#a1edff" opacity=".14"/></pattern>
+<clipPath id="tile"><rect x="3" y="3" width="250" height="250" rx="59"/></clipPath>
+<path id="bend" d="M63 270 C63 208 174 223 174 183 C174 143 84 174 84 132 C84 97 151 115 151 74"/>
+</defs>
+<g clip-path="url(#tile)"><rect width="256" height="256" fill="url(#bg)"/><rect width="256" height="256" fill="url(#grid)"/>
+<g fill="none"><use href="#bend" stroke="#090d2b" opacity=".48" stroke-width="50" transform="translate(0 6)"/><use href="#bend" stroke="url(#edge)" stroke-width="46"/><use href="#bend" stroke="#163269" stroke-width="36"/><use href="#bend" stroke="#baf8ff" stroke-width="4" stroke-dasharray="12 12" stroke-linecap="round"/></g>
+<path fill="#adfff9" d="M199 46Q200 59 213 60Q200 61 199 74Q198 61 185 60Q198 59 199 46"/>
+<g transform="translate(151 62) scale(1.1)"><path fill="#071532" d="M-22-24Q-20-36-12-37H12Q20-36 22-24L23-9 28-5V0L23-1 22 28Q21 36 13 37H-13Q-21 36-22 28L-23-1-28 0V-5L-23-9Z"/>
+<path fill="url(#paint)" d="M-19-24Q-18-33-10-34H10Q18-33 19-24L20-9 25-6V-4L20-5 19 27Q19 33 12 34H-12Q-19 33-19 27L-20-5-25-4V-6L-20-9Z"/>
+<path fill="#102348" d="M-16-13Q0-21 16-13L12-3Q0-6-12-3ZM-12 18Q0 21 12 18L15 25Q0 29-15 25ZM-17-8L-14 0V16L-17 22ZM17-8L14 0V16L17 22Z"/>
+<path fill="#fbffff" d="M-17-23Q-16-31-6-30L-10-25ZM17-23Q16-31 6-30L10-25Z"/>
+<path d="M-15 29L-9 30M15 29L9 30" stroke="#ff5574" stroke-width="3.5" stroke-linecap="round"/>
+<path fill="#fff" opacity=".34" d="M-11 14V1Q-10-3 8-1Q-8 2-11 14Z"/></g></g>
+<rect x="3" y="3" width="250" height="250" rx="59" fill="none" stroke="#8c9bea" stroke-width="1.6"/></svg>
