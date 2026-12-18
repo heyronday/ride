@@ -32,7 +32,7 @@ async function unlock(input){
  busy=true;options.hidden=true;$('error').textContent='';$('retry').hidden=true;msg.textContent='Opening your map…'
  let network=true
  try{
-  const response=await fetch('ride-6f6ff867e9ce.bin')
+  const response=await fetch('ride-516eef705cea.bin')
   if(!response.ok)throw Error()
   const bytes=new Uint8Array(await response.arrayBuffer())
   network=false
